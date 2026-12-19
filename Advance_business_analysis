@@ -37,7 +37,56 @@ SELECT
   COUNT(DISTINCT order_id) AS total_orders, -- How many orders were placed
   COUNT(*) AS items_sold                         -- How many items (units) were sold
 FROM gold.fact_sales
+
+
 WHERE YEAR(order_purchase_date) IS NOT NULL
 GROUP BY YEAR(order_purchase_date)
 ORDER BY order_year;
+
+                                          ====================================
+                                                 CUMULATIVE ANALYSIS
+                                          ====================================
+/* Aggregates data progressively over time, so each period builds on the ones before it. It helps show whether the business is growing
+or declining.
+Analysis done:
+
+Monthly total sales with a running total
+Yearly total sales with a running total
+Yearly average price with a moving average */
+-----------------------------------------------------------------------------------------------------------------------------------
+       -- Calculate the total sales per month
+SELECT
+    order_month,
+    total_sales,
+    SUM(total_sales) OVER (ORDER BY order_month) AS running_total_sales
+FROM
+(
+    SELECT
+        DATETRUNC(MONTH, order_purchase_date) AS order_month,
+        SUM(price) AS total_sales
+    FROM gold.fact_sales
+    WHERE order_purchase_date IS NOT NULL
+    GROUP BY DATETRUNC(MONTH, order_purchase_date)
+) AS t
+ORDER BY order_month;
+
+
+
+     -- Calculate the total sales and moving average for each year
+SELECT
+  order_year,
+  total_sales,
+  SUM(total_sales) OVER (Order by order_year) AS running_total_sales,
+  avg_price,
+  AVG(avg_price) OVER (Order by order_year) AS moving_average
+FROM
+(
+select
+DATETRUNC(YEAR, order_purchase_date) as order_year,
+sum(price) as total_sales,
+AVG(price) as avg_price
+from gold.fact_sales
+WHERE order_purchase_date IS NOT NULL
+GROUP BY DATETRUNC(YEAR, order_purchase_date) 
+)t
 
