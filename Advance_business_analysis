@@ -90,3 +90,6 @@ WHERE order_purchase_date IS NOT NULL
 GROUP BY DATETRUNC(YEAR, order_purchase_date) 
 )t
 
+
+
+
