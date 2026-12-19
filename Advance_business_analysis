@@ -1,1 +1,37 @@
 
+                                          ====================================
+                                                 CHANGE OVER TIME ANALYSIS
+                                          ====================================
+/*
+Tracks how sales performance changes across the years. It is used to identify trends in total sales, average sales, customers, orders,
+and items sold, so we can see which years grew or declined. */
+
+               --Analyze the total sales performance over the years
+SELECT
+  YEAR(order_purchase_date) AS order_year,
+  sum(price) AS Total_amount
+FROM gold.fact_sales
+WHERE order_purchase_date IS NOT NULL
+Group by YEAR(order_purchase_date)
+ORDER BY YEAR(order_purchase_date) ASC
+
+               --Analyze the average sales performance over the years
+SELECT
+  YEAR(order_purchase_date) AS order_year,
+  avg(price) AS average_sales
+FROM gold.fact_sales
+WHERE order_purchase_date IS NOT NULL
+Group BY  YEAR(order_purchase_date) 
+ORDER BY avg(price) DESC
+
+              --Total no. of customers and orders over the years
+SELECT
+  YEAR(order_purchase_date) AS order_year,
+  COUNT(DISTINCT customer_key) AS total_customers, -- How many people bought
+  COUNT(DISTINCT order_id) AS total_orders, -- How many orders were placed
+  COUNT(*) AS items_sold                         -- How many items (units) were sold
+FROM gold.fact_sales
+WHERE YEAR(order_purchase_date) IS NOT NULL
+GROUP BY YEAR(order_purchase_date)
+ORDER BY order_year;
+
