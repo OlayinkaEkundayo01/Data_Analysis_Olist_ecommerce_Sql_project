@@ -4,7 +4,13 @@
                                           ====================================
 /*
 Tracks how sales performance changes across the years. It is used to identify trends in total sales, average sales, customers, orders,
-and items sold, so we can see which years grew or declined. */
+and items sold, so we can see which years grew or declined. 
+Analysis done:
+
+Total sales per year
+Average sales per year
+Number of customers, orders, and items sold per year  */
+-----------------------------------------------------------------------------------------------------------------------------------
 
                --Analyze the total sales performance over the years
 SELECT
