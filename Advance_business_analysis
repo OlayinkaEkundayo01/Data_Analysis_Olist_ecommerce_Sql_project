@@ -48,8 +48,8 @@ ORDER BY order_year;
                                           ====================================
 /* Aggregates data progressively over time, so each period builds on the ones before it. It helps show whether the business is growing
 or declining.
-Analysis done:
 
+Analysis done:
 Monthly total sales with a running total
 Yearly total sales with a running total
 Yearly average price with a moving average */
