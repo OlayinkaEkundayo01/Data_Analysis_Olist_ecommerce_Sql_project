@@ -91,7 +91,6 @@ GROUP BY DATETRUNC(YEAR, order_purchase_date)
 )t
 
 
-
                                           ====================================
                                                  PERFORMANCE ANALYSIS
                                           ====================================
@@ -130,4 +129,32 @@ SELECT
          ELSE 'No change'
     END AS py_change
 FROM yearly_product_sales
+
+                                          ====================================
+                                                 PART TO WHOLE ANALYSIS
+                                          ====================================
+/*Compare individual segment performance against overall results to identify which category drives the greatest business impact.*/
+-----------------------------------------------------------------------------------------------------------------------------------
+
+-- which categories contribute most to overall sales
+
+WITH category_sales AS
+(
+SELECT
+  p.product_category_name_english AS categories,
+  sum(price) AS  total_sales
+  from gold.fact_sales s
+  LEFT JOIN gold.dim_products p
+  ON s.product_key = p.product_key
+WHERE p.product_category_name_english IS NOT NULL
+GROUP BY p.product_category_name_english 
+)
+
+SELECT
+  categories,
+  total_sales,
+  SUM(total_sales) OVER () AS overall_sales,
+  CONCAT(ROUND((CAST (total_sales AS FLOAT )/SUM(total_sales) OVER () ) * 100, 2), '%') AS percentage_of_total
+FROM category_sales 
+ORDER BY total_sales DESC
 
